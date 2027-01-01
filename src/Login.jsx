@@ -1,4 +1,5 @@
-﻿import React, { useState } from 'react';
+import { api } from './api';
+import React, { useState } from 'react';
 import './Login.css';
 
 export default function Login({ onLoginSuccess }) {
@@ -35,9 +36,11 @@ export default function Login({ onLoginSuccess }) {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const email = formData.email.trim();
+    const password = formData.password;
+    setStatus({ type: '', message: '' });
 
     if (isSignUp) {
       const iec = formData.iecCode.trim().toUpperCase();
@@ -49,23 +52,44 @@ export default function Login({ onLoginSuccess }) {
         return;
       }
 
-      if (formData.role === 'Buyer' && onLoginSuccess) {
-        onLoginSuccess(email);
-        return;
-      }
-
-      setStatus({
-        type: 'success',
-        message: `Account created for ${formData.role} (${email}, IEC: ${iec || 'N/A'}). Ready to connect to your Node.js API.`,
-      });
-    } else {
-      // Redirect Buyer email logins directly to the Buyer Page
-      if (onLoginSuccess) {
-        onLoginSuccess(email);
-      } else {
+      try {
+        const res = await api.register(email, password, formData.role);
+        await api.saveProfile({
+          email,
+          name: formData.fullName,
+          company: formData.companyName,
+          iecCode: iec,
+          role: formData.role,
+        });
+        if (onLoginSuccess) {
+          onLoginSuccess(res.email || email, res.role || formData.role);
+        } else {
+          setStatus({
+            type: 'success',
+            message: `Account created for ${formData.role} (${email}, IEC: ${iec || 'N/A'}).`,
+          });
+        }
+      } catch (err) {
         setStatus({
-          type: 'success',
-          message: `Signed in as ${email}. Welcome back to MD EXPORTS & IMPORTS!`,
+          type: 'error',
+          message: err.message || 'Registration failed.',
+        });
+      }
+    } else {
+      try {
+        const res = await api.login(email, password);
+        if (onLoginSuccess) {
+          onLoginSuccess(res.email || email, res.role);
+        } else {
+          setStatus({
+            type: 'success',
+            message: `Signed in as ${res.email || email}. Welcome back!`,
+          });
+        }
+      } catch (err) {
+        setStatus({
+          type: 'error',
+          message: err.message || 'Invalid email or password.',
         });
       }
     }

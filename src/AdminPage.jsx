@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import './AdminPage.css';
 
 const INITIAL_ORDERS = [
@@ -71,12 +71,20 @@ export default function AdminPage({ userEmail, onBackToLogin }) {
   const [submissions, setSubmissions] = useState([]);
 
   useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('md_seller_submissions') || '[]');
-      setSubmissions(Array.isArray(saved) ? saved : []);
-    } catch {
-      setSubmissions([]);
-    }
+    fetch('http://localhost:5000/api/submissions')
+      .then((res) => res.json())
+      .then((data) => setSubmissions(Array.isArray(data) ? data : []))
+      .catch(() => setSubmissions([]));
+
+    fetch('http://localhost:5000/api/orders')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setOrders(data);
+          setSelectedOrder((prev) => prev || data[0]);
+        }
+      })
+      .catch(() => {});
   }, [tab]);
 
   const filteredOrders = orders.filter(
@@ -93,16 +101,28 @@ export default function AdminPage({ userEmail, onBackToLogin }) {
     }
   };
 
-  const updateSubmissionStatus = (id, status) => {
-    const updated = submissions.map((s) => (s.id === id ? { ...s, status } : s));
-    setSubmissions(updated);
-    localStorage.setItem('md_seller_submissions', JSON.stringify(updated));
+  const updateSubmissionStatus = async (id, status) => {
+    try {
+      await fetch(`http://localhost:5000/api/submissions/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      });
+    } catch (e) {
+      console.error(e);
+    }
+    setSubmissions((prev) => prev.map((s) => (s.id === id ? { ...s, status } : s)));
   };
 
-  const deleteSubmission = (id) => {
-    const updated = submissions.filter((s) => s.id !== id);
-    setSubmissions(updated);
-    localStorage.setItem('md_seller_submissions', JSON.stringify(updated));
+  const deleteSubmission = async (id) => {
+    try {
+      await fetch(`http://localhost:5000/api/submissions/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+      });
+    } catch (e) {
+      console.error(e);
+    }
+    setSubmissions((prev) => prev.filter((s) => s.id !== id));
   };
 
   const statusClass = (status) => {
