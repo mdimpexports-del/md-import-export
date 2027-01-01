@@ -3,6 +3,7 @@ const cors = require('cors');
 const Database = require('better-sqlite3');
 const bcrypt = require('bcryptjs');
 const path = require('path');
+const fs = require('fs');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -251,48 +252,48 @@ app.patch('/api/orders/:id', (req, res) => {
   return res.json({ ok: true });
 });
 
-app.get('/', (req, res) => {
-  res.send(`
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <title>MD Exports - REST API</title>
-      <style>
-        body { font-family: system-ui, sans-serif; background: #061A33; color: #f8fafc; padding: 40px; }
-        h1 { color: #d4af37; margin-bottom: 6px; }
-        p { color: #cbd5e1; margin-top: 0; }
-        .card { background: #0c2547; border: 1px solid #1e3a5f; border-radius: 10px; padding: 20px; max-width: 650px; margin-top: 20px; }
-        a { color: #facc15; text-decoration: none; font-weight: 600; }
-        a:hover { text-decoration: underline; }
-        li { margin: 10px 0; }
-        code { background: #04101f; padding: 3px 6px; border-radius: 4px; color: #93c5fd; }
-      </style>
-    </head>
-    <body>
-      <h1>MD Exports REST API</h1>
-      <p>Server is live on <strong>http://localhost:5000</strong></p>
-      <div class="card">
-        <h3>GET Endpoints (click to view in browser)</h3>
-        <ul>
-          <li><a href="/api/health" target="_blank">/api/health</a> — API status</li>
-          <li><a href="/api/orders" target="_blank">/api/orders</a> — View all orders from SQLite</li>
-          <li><a href="/api/submissions" target="_blank">/api/submissions</a> — View all seller submissions</li>
-        </ul>
-        <h3>POST / PATCH / DELETE Endpoints</h3>
-        <ul>
-          <li><code>POST /api/register</code> — Create Buyer/Seller account</li>
-          <li><code>POST /api/login</code> — Authenticate user</li>
-          <li><code>POST /api/profile</code> — Save profile & IEC code</li>
-          <li><code>POST /api/submissions</code> — Submit seller product</li>
-          <li><code>PATCH /api/submissions/:id</code> — Update submission status</li>
-          <li><code>DELETE /api/submissions/:id</code> — Delete submission</li>
-          <li><code>PATCH /api/orders/:id</code> — Update order status</li>
-        </ul>
-      </div>
-    </body>
-    </html>
-  `);
-});
+// app.get('/', (req, res) => {
+//   res.send(`
+//     <!DOCTYPE html>
+//     <html>
+//     <head>
+//       <title>MD Exports - REST API</title>
+//       <style>
+//         body { font-family: system-ui, sans-serif; background: #061A33; color: #f8fafc; padding: 40px; }
+//         h1 { color: #d4af37; margin-bottom: 6px; }
+//         p { color: #cbd5e1; margin-top: 0; }
+//         .card { background: #0c2547; border: 1px solid #1e3a5f; border-radius: 10px; padding: 20px; max-width: 650px; margin-top: 20px; }
+//         a { color: #facc15; text-decoration: none; font-weight: 600; }
+//         a:hover { text-decoration: underline; }
+//         li { margin: 10px 0; }
+//         code { background: #04101f; padding: 3px 6px; border-radius: 4px; color: #93c5fd; }
+//       </style>
+//     </head>
+//     <body>
+//       <h1>MD Exports REST API</h1>
+//       <p>Server is live on <strong>http://localhost:5000</strong></p>
+//       <div class="card">
+//         <h3>GET Endpoints (click to view in browser)</h3>
+//         <ul>
+//           <li><a href="/api/health" target="_blank">/api/health</a> — API status</li>
+//           <li><a href="/api/orders" target="_blank">/api/orders</a> — View all orders from SQLite</li>
+//           <li><a href="/api/submissions" target="_blank">/api/submissions</a> — View all seller submissions</li>
+//         </ul>
+//         <h3>POST / PATCH / DELETE Endpoints</h3>
+//         <ul>
+//           <li><code>POST /api/register</code> — Create Buyer/Seller account</li>
+//           <li><code>POST /api/login</code> — Authenticate user</li>
+//           <li><code>POST /api/profile</code> — Save profile & IEC code</li>
+//           <li><code>POST /api/submissions</code> — Submit seller product</li>
+//           <li><code>PATCH /api/submissions/:id</code> — Update submission status</li>
+//           <li><code>DELETE /api/submissions/:id</code> — Delete submission</li>
+//           <li><code>PATCH /api/orders/:id</code> — Update order status</li>
+//         </ul>
+//       </div>
+//     </body>
+//     </html>
+//   `);
+// });
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', service: 'MD Exports API' });
@@ -306,6 +307,8 @@ app.use((req, res, next) => {
   if (req.path.startsWith('/api')) return next();
   res.sendFile(path.join(distDir, 'index.html'));
 });
+
+
 app.listen(PORT, () => {
   console.log(`MD Exports Backend running at http://localhost:${PORT}`);
 });
