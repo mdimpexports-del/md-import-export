@@ -71,12 +71,12 @@ export default function AdminPage({ userEmail, onBackToLogin }) {
   const [submissions, setSubmissions] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/submissions')
+    fetch('/api/submissions')
       .then((res) => res.json())
       .then((data) => setSubmissions(Array.isArray(data) ? data : []))
       .catch(() => setSubmissions([]));
 
-    fetch('http://localhost:5000/api/orders')
+    fetch('/api/orders')
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) {
@@ -103,7 +103,7 @@ export default function AdminPage({ userEmail, onBackToLogin }) {
 
   const updateSubmissionStatus = async (id, status) => {
     try {
-      await fetch(`http://localhost:5000/api/submissions/${encodeURIComponent(id)}`, {
+      await fetch(`/api/submissions/${encodeURIComponent(id)}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status }),
@@ -116,7 +116,7 @@ export default function AdminPage({ userEmail, onBackToLogin }) {
 
   const deleteSubmission = async (id) => {
     try {
-      await fetch(`http://localhost:5000/api/submissions/${encodeURIComponent(id)}`, {
+      await fetch(`/api/submissions/${encodeURIComponent(id)}`, {
         method: 'DELETE',
       });
     } catch (e) {
