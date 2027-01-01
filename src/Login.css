@@ -336,3 +336,13 @@
   }
 }
 
+
+/* Larger MD EXPORTS Header Text */
+.brand-name,
+.logo-text,
+.md-brand-name,
+header .brand span {
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+}

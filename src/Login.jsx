@@ -86,7 +86,7 @@ export default function Login({ onLoginSuccess }) {
               objectFit: 'contain',
             }}
           />
-          <span className="md-brand-subtext" style={{ marginLeft: 0 }}>MD EXPORTS</span>
+          <span style={{ fontFamily: "'Anton', 'Impact', sans-serif", fontSize: "28px", fontWeight: 400, letterSpacing: "0.06em", color: "#0A192F" }}>MD EXPORTS</span>
         </a>
 
         <nav className="md-nav-pills">
@@ -134,7 +134,7 @@ export default function Login({ onLoginSuccess }) {
           <div className="md-company-meta">
             <strong>Mathan Duraisamy</strong> &mdash; Managing Director
             <br />
-            Coimbatore, Tamil Nadu, India
+            Coimbatore & Erode, Tamil Nadu, India
             <br />
             +91 9952455610 &bull; mdimpexports@gmail.com
           </div>
@@ -267,6 +267,9 @@ export default function Login({ onLoginSuccess }) {
     </div>
   );
 }
+
+
+
 
 
 

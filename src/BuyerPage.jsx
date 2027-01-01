@@ -18,7 +18,7 @@ const PRODUCTS = [
     tag: 'Dry Fruits & Nuts',
     name: 'Nuts',
     meta: 'Premium cashews, almonds, pistachios & walnuts',
-    img: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=900&q=80',
+    img: '/nuts.png',
   },
   {
     tag: 'Farm Fresh Produce',
@@ -334,6 +334,7 @@ export default function BuyerPage({ onBackToLogin , onSwitchToSeller }) {
     </div>
   );
 }
+
 
 
 

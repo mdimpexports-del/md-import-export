@@ -35,7 +35,7 @@ const INITIAL_POSTS = [
     price: 'Contact for Quote',
     moq: '100 kg',
     description: 'Vacuum-packed whole white cashew nuts ready for global retail and wholesale.',
-    img: CATEGORY_IMAGES['Nuts & Dry Fruits'],
+    img: '/nuts2.jpg',
   },
 ];
 
@@ -441,6 +441,7 @@ export default function SellerPage({ userEmail, onBackToLogin , onSwitchToBuyer 
     </div>
   );
 }
+
 
 
 
