@@ -1,0 +1,577 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400&display=swap');
+
+:root {
+  --bp-cream: #FAF7F0;
+  --bp-soft: #EAEFF5;
+  --bp-navy: #061A33;
+  --bp-navy-light: #0E2A4D;
+  --bp-gold: #D4AF37;
+  --bp-gold-bright: #E5C158;
+  --bp-muted: #4A5A70;
+  --bp-border: #D5DCE6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.bp-page {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bp-cream);
+  color: var(--bp-navy);
+  overflow-x: hidden;
+}
+
+/* Sticky Top Navigation */
+.bp-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 247, 240, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #E2D9C5;
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.bp-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--bp-navy);
+}
+
+.bp-brand img {
+  height: 40px;
+  width: auto;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.bp-brand span {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.bp-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bp-pill {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.bp-pill:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.bp-pill-gold { background: linear-gradient(135deg, #E5C158, #C9A028); color: var(--bp-navy); }
+.bp-pill-soft { background: var(--bp-soft); color: var(--bp-navy); }
+.bp-pill-cream { background: #F0E8D5; color: var(--bp-navy); }
+.bp-pill-navy { background: var(--bp-navy); color: #FAF7F0; }
+
+/* SECTION 1: Split Hero (Image Left + Story Right) */
+.bp-hero-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 82vh;
+}
+
+.bp-hero-img-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--bp-navy);
+}
+
+.bp-hero-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bp-hero-img-caption {
+  position: absolute;
+  bottom: 24px;
+  left: 28px;
+  color: #FAF7F0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.bp-hero-content {
+  background: var(--bp-soft);
+  padding: 64px 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bp-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9E7C19;
+  margin-bottom: 14px;
+}
+
+.bp-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(46px, 5vw, 72px);
+  line-height: 0.96;
+  text-transform: uppercase;
+  color: var(--bp-navy);
+  margin-bottom: 24px;
+}
+
+.bp-serif {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--bp-muted);
+  margin-bottom: 16px;
+  max-width: 480px;
+}
+
+.bp-quote {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--bp-navy);
+  margin: 10px 0 28px;
+}
+
+.bp-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bp-navy);
+  text-decoration: none;
+  border-bottom: 2px solid var(--bp-gold);
+  padding-bottom: 4px;
+  width: fit-content;
+}
+
+/* SECTION 2: Trade Plans / Pricing */
+.bp-plans-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 96px 32px;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.bp-check-list {
+  list-style: none;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--bp-muted);
+}
+
+.bp-check-list li::before {
+  content: '✓';
+  color: #9E7C19;
+  font-weight: 700;
+  margin-right: 10px;
+}
+
+.bp-cards-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.bp-plan-card {
+  border-radius: 10px;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+}
+
+.bp-plan-light {
+  background: var(--bp-soft);
+  border: 1px solid var(--bp-border);
+  color: var(--bp-navy);
+}
+
+.bp-plan-dark {
+  background: var(--bp-navy);
+  color: #FAF7F0;
+}
+
+.bp-plan-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.bp-plan-step {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.bp-badge-gold {
+  background: var(--bp-gold);
+  color: var(--bp-navy);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bp-plan-name {
+  font-family: 'Anton', sans-serif;
+  font-size: 30px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.bp-plan-price {
+  font-family: 'Anton', sans-serif;
+  font-size: 56px;
+  line-height: 1;
+  margin: 18px 0 4px;
+}
+
+.bp-plan-unit {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-bottom: 18px;
+}
+
+.bp-plan-desc {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 24px;
+  opacity: 0.85;
+}
+
+.bp-plan-note {
+  font-size: 11px;
+  opacity: 0.65;
+  margin-top: 12px;
+}
+
+/* SECTION 3: 4-Column Product Showcase (Clothes, Spices, Nuts, Vegetables) */
+.bp-gallery-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 32px 96px;
+}
+
+.bp-gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.bp-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.bp-product-card {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bp-navy);
+  aspect-ratio: 3 / 4;
+  cursor: pointer;
+}
+
+.bp-product-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  display: block;
+}
+
+.bp-product-card:hover img {
+  transform: scale(1.06);
+}
+
+.bp-product-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 26, 51, 0.9) 0%, rgba(6, 26, 51, 0.1) 55%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  color: #FAF7F0;
+}
+
+.bp-product-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bp-gold-bright);
+  margin-bottom: 6px;
+}
+
+.bp-product-name {
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.bp-product-meta {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+/* SECTION 4: FAQ Accordion */
+.bp-faq-section {
+  background: var(--bp-soft);
+  padding: 96px 32px;
+}
+
+.bp-faq-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.bp-faq-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.bp-faq-item {
+  border-top: 1px solid rgba(6, 26, 51, 0.18);
+}
+
+.bp-faq-item:last-child {
+  border-bottom: 1px solid rgba(6, 26, 51, 0.18);
+}
+
+.bp-faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--bp-navy);
+  cursor: pointer;
+}
+
+.bp-faq-a {
+  padding-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--bp-muted);
+}
+
+/* SECTION 5: Dark Inquiry Form (Come Say Hello) */
+.bp-contact-section {
+  background: var(--bp-navy);
+  color: #FAF7F0;
+  padding: 96px 32px 64px;
+}
+
+.bp-contact-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.bp-contact-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(48px, 5.5vw, 76px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #EAEFF5;
+  margin-bottom: 20px;
+}
+
+.bp-contact-sub {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(250, 247, 240, 0.78);
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(250, 247, 240, 0.14);
+  margin-bottom: 24px;
+}
+
+.bp-location {
+  font-size: 14px;
+  color: #E5C158;
+  font-weight: 600;
+}
+
+.bp-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.bp-field {
+  margin-bottom: 16px;
+}
+
+.bp-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #FAF7F0;
+  margin-bottom: 8px;
+}
+
+.bp-field input,
+.bp-field select,
+.bp-field textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 6px;
+  padding: 13px 14px;
+  color: #FAF7F0;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.bp-field select option {
+  background: var(--bp-navy);
+  color: #FAF7F0;
+}
+
+.bp-field input:focus,
+.bp-field select:focus,
+.bp-field textarea:focus {
+  border-color: var(--bp-gold-bright);
+}
+
+/* SECTION 6: Massive Wordmark Footer */
+.bp-footer {
+  background: var(--bp-navy);
+  color: #FAF7F0;
+  padding: 20px 32px 36px;
+  border-top: 1px solid rgba(250, 247, 240, 0.08);
+}
+
+.bp-giant-wordmark {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(72px, 16vw, 220px);
+  line-height: 0.85;
+  text-transform: uppercase;
+  text-align: center;
+  color: #EAEFF5;
+  letter-spacing: -0.02em;
+  user-select: none;
+  margin: 24px 0 40px;
+}
+
+.bp-footer-bar {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid rgba(250, 247, 240, 0.14);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bp-footer-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.bp-footer-links a {
+  color: rgba(250, 247, 240, 0.78);
+  text-decoration: none;
+}
+
+.bp-footer-links a:hover {
+  color: var(--bp-gold-bright);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .bp-header { padding: 14px 20px; }
+  .bp-hero-split,
+  .bp-plans-section,
+  .bp-faq-inner,
+  .bp-contact-inner,
+  .bp-cards-pair,
+  .bp-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .bp-hero-content { padding: 48px 24px; }
+  .bp-gallery-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .bp-gallery-grid { grid-template-columns: 1fr; }
+}
